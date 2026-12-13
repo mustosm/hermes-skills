@@ -1,0 +1,53 @@
+{
+  "reader_profile": "Software engineer who also manages a small team. Works mostly with Python, TypeScript, Kubernetes and PostgreSQL. Reads the alert on a phone in transit: brief, direct, no fluff.",
+  "always_report": ["NousResearch/hermes-agent"],
+
+  "hn_min_points": 80,
+  "hn_max": 30,
+  "lobsters_max": 15,
+  "github_trending_max": 15,
+  "cve_max": 12,
+
+  "release_watchlist": [
+    "python/cpython",
+    "nodejs/node",
+    "microsoft/TypeScript",
+    "rust-lang/rust",
+    "kubernetes/kubernetes",
+    {"repo": "moby/moby", "tag_prefix": "docker-v"},
+    "NousResearch/hermes-agent"
+  ],
+
+  "eol_products": {
+    "Go": "go",
+    "Java (Temurin)": "eclipse-temurin",
+    "PostgreSQL": "postgresql"
+  },
+
+  "ai_lab_feeds": {
+    "OpenAI": "https://openai.com/news/rss.xml",
+    "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+    "Mistral": "https://mistral.ai/rss.xml"
+  },
+  "hf_authors": ["deepseek-ai", "moonshotai", "mistralai", "Qwen", "google"],
+
+  "management_queries": [
+    "engineering manager",
+    "engineering management",
+    "tech lead",
+    "staff engineer",
+    "engineering leadership",
+    "developer productivity"
+  ],
+  "management_min_points": 20,
+  "management_feeds": {
+    "LeadDev": "https://leaddev.com/feed",
+    "The Pragmatic Engineer": "https://newsletter.pragmaticengineer.com/feed",
+    "Will Larson": "https://lethain.com/feeds.xml"
+  },
+
+  "cve_noise": [
+    "plugin for wordpress", "wordpress plugin", "theme for wordpress", "sourcecodester",
+    "phpgurukul", "itsourcecode", "campcodes", "code-projects", "kashipara", "projectworlds"
+  ]
+}

@@ -1,0 +1,5 @@
+# Originals copied from the VPS (personal, never published)
+drafts/
+__pycache__/
+*.pyc
+.DS_Store
