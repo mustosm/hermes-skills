@@ -41,8 +41,8 @@ an `# Always report ...` line from the user's config: follow them, they define w
    `--continuity` injects the previous alert so items are not repeated. Adjust the schedule and
    `--deliver` to the user's answers.
 
-If GitHub rate-limits the releases section (60 requests/hour without a token), suggest adding
-`GITHUB_TOKEN` to `~/.hermes/.env`.
+The script needs no API key or secret: it makes one anonymous GitHub API call per watched repo
+per run, far below GitHub's limit of 60 requests/hour. Keep `release_watchlist` under ~40 repos.
 
 ## Inputs (scheduled run)
 

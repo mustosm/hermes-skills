@@ -8,15 +8,14 @@ projects without GitHub releases (endoflife.date), AI lab news feeds, new Huggin
 engineering-management reads, CISA KEV and critical NVD CVEs.
 
 Config: tech_feed_config.json next to this script (see config.example.json). A section whose
-config is empty is skipped. Python 3.8+, stdlib only, no API key (GITHUB_TOKEN is optional and
-only raises GitHub's rate limit).
+config is empty is skipped. Python 3.8+, stdlib only, no API key and no secret: it reads no
+environment variable and only fetches public endpoints.
 """
 import datetime as dt
 import email.utils
 import gzip
 import html
 import json
-import os
 import re
 import sys
 import urllib.parse
@@ -58,11 +57,7 @@ DEFAULT_CONFIG = {
 # --- HTTP and parsing helpers -------------------------------------------------------------
 
 def get(url, accept="application/json"):
-    headers = {"User-Agent": UA, "Accept": accept}
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token and url.startswith("https://api.github.com/"):
-        headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, headers=headers)
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         body = resp.read()
     # Some CDNs (e.g. deepmind.google) intermittently send a gzip body without Content-Encoding.
@@ -208,7 +203,7 @@ def releases(since, cfg):
                 continue
             out.append(f"- {repo} {tag} ({pub[:10]}) | {r.get('html_url')}")
     if errors:
-        out.append(f"(releases: {errors} repo(s) unreachable — set GITHUB_TOKEN if rate-limited)")
+        out.append(f"(releases: {errors} repo(s) unreachable)")
     return out
 
 

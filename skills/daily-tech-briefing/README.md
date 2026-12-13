@@ -10,8 +10,9 @@ CVEs in projects nobody runs, and never repeats yesterday's items.
 from [endoflife.date](https://endoflife.date), AI lab news feeds, new Hugging Face models,
 engineering-management reads (optional), CISA KEV and critical NVD CVEs.
 
-**Requirements:** Python 3.8+, standard library only. No API key. `GITHUB_TOKEN` is optional (raises
-GitHub's rate limit if you watch many repos).
+**Requirements:** Python 3.8+, standard library only. No API key, no secret, no environment
+variable: the script only reads public endpoints (one anonymous GitHub API call per watched repo,
+so keep `release_watchlist` under ~40 repos).
 
 ## Sample output
 
