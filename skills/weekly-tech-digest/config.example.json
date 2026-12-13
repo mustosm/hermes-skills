@@ -1,0 +1,34 @@
+{
+  "reader_profile": "REPLACE ME - e.g. Engineering manager with a backend background (Python, Kubernetes, PostgreSQL). Wants depth over news: essays, post-mortems, architecture write-ups, evidence-based takes on AI in engineering teams.",
+
+  "days": 7,
+  "per_feed": 4,
+  "papers_max": 8,
+  "hn_min_points": 300,
+  "hn_max": 15,
+
+  "feeds": {
+    "Management & Leadership": {
+      "Will Larson": "https://lethain.com/feeds.xml",
+      "Charity Majors": "https://charity.wtf/feed/",
+      "LeadDev": {"url": "https://leaddev.com/feed", "max": 6},
+      "The Pragmatic Engineer": "https://newsletter.pragmaticengineer.com/feed",
+      "Rands in Repose": "https://randsinrepose.com/feed/",
+      "Sean Goedecke": "https://www.seangoedecke.com/rss.xml"
+    },
+    "Engineering": {
+      "Martin Fowler": "https://martinfowler.com/feed.atom",
+      "Cloudflare": "https://blog.cloudflare.com/rss/",
+      "Netflix Tech Blog": "https://netflixtechblog.com/feed",
+      "Meta Engineering": "https://engineering.fb.com/feed/",
+      "GitHub Engineering": "https://github.blog/engineering/feed/",
+      "InfoQ": {"url": "https://www.infoq.com/feed/", "max": 6}
+    },
+    "AI": {
+      "Simon Willison": {"url": "https://simonwillison.net/atom/everything/", "max": 6},
+      "OpenAI": "https://openai.com/news/rss.xml",
+      "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+      "Mistral": "https://mistral.ai/rss.xml"
+    }
+  }
+}

@@ -7,6 +7,7 @@ Skills for [Hermes Agent](https://github.com/NousResearch/hermes-agent) (Nous Re
 | Skill | What it does | Status |
 |---|---|---|
 | [daily-tech-briefing](skills/daily-tech-briefing) | Weekday tech alert: HN, Lobsters, GitHub, releases, AI labs, CVEs filtered into 5-7 bullets | beta |
+| [weekly-tech-digest](skills/weekly-tech-digest) | Sunday reading list: the 8-12 best essays, post-mortems and deep-dives of the week from the writers and blogs you follow | beta |
 
 ## Install
 
