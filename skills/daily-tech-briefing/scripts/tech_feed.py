@@ -13,6 +13,7 @@ only raises GitHub's rate limit).
 """
 import datetime as dt
 import email.utils
+import gzip
 import html
 import json
 import os
@@ -63,7 +64,11 @@ def get(url, accept="application/json"):
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-        return resp.read().decode("utf-8", "replace")
+        body = resp.read()
+    # Some CDNs (e.g. deepmind.google) intermittently send a gzip body without Content-Encoding.
+    if body[:2] == b"\x1f\x8b":
+        body = gzip.decompress(body)
+    return body.decode("utf-8", "replace")
 
 
 def get_json(url):
