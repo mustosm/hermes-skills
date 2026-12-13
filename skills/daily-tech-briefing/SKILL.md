@@ -28,7 +28,10 @@ an `# Always report ...` line from the user's config: follow them, they define w
 3. Ask the user, in one message: their role and stack (for `reader_profile`), projects to watch
    (`release_watchlist`, `eol_products`), AI labs to follow, whether they want the management
    section, delivery time and channel. Edit the config with the answers. A section whose config
-   is empty is skipped.
+   is empty is skipped. Always rewrite `reader_profile` from the user's own words (role, interests,
+   labs followed without a feed, tools to report only when notable): the example value is a
+   placeholder and must never stay. Then show the user the resulting `reader_profile` and
+   `always_report` before going on.
 4. Test: `python3 ~/.hermes/scripts/tech_feed.py | head -60`. Every section should list items or
    `(nothing in window)`; fix any `(source unavailable ...)` caused by a bad URL or slug.
 5. Create the job with the cron tool, or tell the user to run:

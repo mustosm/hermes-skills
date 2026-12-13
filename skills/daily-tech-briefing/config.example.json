@@ -1,5 +1,5 @@
 {
-  "reader_profile": "Software engineer who also manages a small team. Works mostly with Python, TypeScript, Kubernetes and PostgreSQL. Reads the alert on a phone in transit: brief, direct, no fluff.",
+  "reader_profile": "REPLACE ME - e.g. Software engineer who also manages a small team. Works mostly with Python, TypeScript, Kubernetes and PostgreSQL. Reads the alert on a phone in transit: brief, direct, no fluff.",
   "always_report": ["NousResearch/hermes-agent"],
 
   "hn_min_points": 80,
